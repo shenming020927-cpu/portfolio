@@ -1,13 +1,4 @@
-/* 首页海报：简历卡横向铺满，Da / vid 分列两侧 */
-.identity-poster{
-  width:min(720px, 72%);
-  aspect-ratio:1284/797;
-  height:auto;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  background:#fff;
-}
+/* 首页海报：用证件照替换「伟」字，照片铺满整个框，DAVID/01 与角标浮在照片上层 */
 .poster-photo{
   position:absolute;
   top:50%;
@@ -15,34 +6,12 @@
   transform:translate(-50%,-50%);
   height:100%;
   width:100%;
-  object-fit:contain;
-  object-position:center;
+  object-fit:cover;
+  object-position:center 20%;
   display:block;
   z-index:0;
-  background:#fff;
+  background:transparent;
 }
 /* 让文字标签与角标压在照片之上 */
 .poster-index{z-index:3;}
 .corner{z-index:3;}
-
-/* 卡片加宽后，两侧大字同步外移，保证不压卡 */
-.name-solid{right:calc(86% + 10px);}
-.name-outline{left:calc(86% + 10px);}
-
-@media(max-width:950px){
-  .identity-poster{width:68%;}
-  .name-solid{right:calc(84% + 10px);}
-  .name-outline{left:calc(84% + 10px);}
-}
-@media(max-width:680px){
-  .identity-poster{width:350px;}
-  .name-solid,.name-outline{font-size:60px;letter-spacing:-3px;}
-  .name-solid{right:calc(50% + 186px);top:186px;}
-  .name-outline{left:calc(50% + 186px);top:286px;}
-}
-@media(max-width:600px){
-  .identity-poster{width:208px;}
-  .name-solid,.name-outline{font-size:50px;letter-spacing:-3px;}
-  .name-solid{right:calc(50% + 112px);top:172px;}
-  .name-outline{left:calc(50% + 112px);top:262px;}
-}

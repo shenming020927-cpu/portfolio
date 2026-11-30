@@ -21,62 +21,16 @@ function closeDialog(){const v=dialog.querySelector('video');if(v)v.pause();dial
 $('#close-dialog').addEventListener('click',closeDialog);
 dialog.addEventListener('close',()=>{const v=dialog.querySelector('video');if(v)v.pause();document.body.style.overflow='';if(lastTrigger)lastTrigger.focus();});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();}});
-document.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>{lastTrigger=button;const _p=button.dataset.project;if(_p==='poster'){body.innerHTML=posterCase();dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';return;}if(_p==='psbasic'){body.innerHTML=psbasicCase();dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';return;}if(_p==='portraits'){body.innerHTML=portraitsCase();dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';return;}if(_p==='aivideo'){body.innerHTML=aivideoCase();dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';return;}if(_p==='guide'){body.innerHTML=guideCase();dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';return;}if(_p==='policy'){body.innerHTML=policyCase();bindPolicy();dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';return;}if(_p==='video'){body.innerHTML=videoCase();dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';return;}body.innerHTML=excelCase();body.querySelector("#preview-zoom").addEventListener("click",e=>{const zoom=body.querySelector(".preview-scroll").classList.toggle("is-zoom");e.currentTarget.setAttribute("aria-pressed",String(zoom));e.currentTarget.textContent=zoom?"恢复适应宽度":"放大查看";});body.querySelectorAll("[data-sheet]").forEach(tab=>tab.addEventListener("click",()=>{body.querySelectorAll("[data-sheet]").forEach(b=>b.setAttribute("aria-pressed",String(b===tab)));const img=body.querySelector("#sheet-preview");img.src="assets/excel/latest-"+tab.dataset.sheet+".jpg";img.alt=tab.textContent+"：模拟数据水印预览";body.querySelector("#sheet-caption").textContent=tab.textContent+" · 模拟数据展示";}));dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';}));
+document.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>{lastTrigger=button;const _p=button.dataset.project;if(_p==='guide'){body.innerHTML=guideCase();dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';return;}if(_p==='policy'){body.innerHTML=policyCase();bindPolicy();dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';return;}if(_p==='video'){body.innerHTML=videoCase();dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';return;}body.innerHTML=excelCase();body.querySelector("#preview-zoom").addEventListener("click",e=>{const zoom=body.querySelector(".preview-scroll").classList.toggle("is-zoom");e.currentTarget.setAttribute("aria-pressed",String(zoom));e.currentTarget.textContent=zoom?"恢复适应宽度":"放大查看";});body.querySelectorAll("[data-sheet]").forEach(tab=>tab.addEventListener("click",()=>{body.querySelectorAll("[data-sheet]").forEach(b=>b.setAttribute("aria-pressed",String(b===tab)));const img=body.querySelector("#sheet-preview");img.src="assets/excel/latest-"+tab.dataset.sheet+".jpg";img.alt=tab.textContent+"：模拟数据水印预览";body.querySelector("#sheet-caption").textContent=tab.textContent+" · 模拟数据展示";}));dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';}));
 
+
+function guideCase(){return `<div class="dialog-content"><div class="eyebrow">01 / 信息产品</div><h2 id="dialog-title">升学指南 · 专升本信息服务站</h2><p class="description">专升本的答案散在三四个地方：政策文件、招生计划、往年投档表、学校通知。学生要来回翻，翻完还不确定自己理解得对不对。这个东西做的就是把它们收拢成三个能查的模块。</p><ul class="case-notes"><li><strong>行情数据：</strong>2024—2026 报考与招生走势，先判断整体难度。</li><li><strong>投档线查询：</strong>2022—2026 按年份、院校、专业筛选，回答"我这个专业多少分能上"。</li><li><strong>资格与流程：</strong>六类考生身份逐条拆——能不能报、什么时候报、和谁一起录。</li></ul><h3>真实页面（可直接操作）</h3><iframe src="site/index.html" title="升学指南真实页面" style="width:100%;height:640px;border:1px solid var(--line);background:#fff" loading="lazy"></iframe><p class="note">筛选、切换、查询都能点，不是截图。也可以 <a href="site/index.html" target="_blank" rel="noopener">在新窗口打开完整站点 \u2197</a></p><h3>几个具体决策</h3><ul class="case-notes"><li><strong>先做查询，不做文章。</strong>文章解决"不知道"，查询解决"不确定"——学生卡在后者。</li><li><strong>投档线按院校+专业双筛选。</strong>专升本录取是院校和专业绑定的，只给学校等于没答问题。</li><li><strong>六类身份各自独立。</strong>能不能兼报、考不考试、什么时候报完全不同，混着讲必然出错。</li><li><strong>不做分数预测。</strong>预测没有依据，宁可给去年真实分数，也不给假判断。</li></ul><h3>我知道的问题</h3><ul class="case-notes"><li>数据是静态的，每年政策变动靠人工更新，没有自动同步。</li><li>只覆盖山东，其他省份规则不同，不能直接搬。</li><li>没做过用户可用性测试，结构是按我对学生的理解设计的。</li></ul></div>`}
 
 var POLICY_CHAPTERS=[["00:01",1,"统考科目"],["00:16",16,"校荐生"],["00:48",48,"自荐生"],["01:08",68,"建档立卡"],["01:34",94,"退役士兵"],["02:10",130,"大赛保送"],["02:39",159,"共同时间"],["02:55",175,"最后提醒"],["03:08",188,"3+2 转段"]];
 
+function policyCase(){var chs=POLICY_CHAPTERS.map(function(c,i){return '<button type="button" class="chapter-btn" data-t="'+c[1]+'"><span class="ct">'+c[0]+'</span><span class="cn">'+c[2]+'</span></button>';}).join('');return `<div class="dialog-content"><div class="eyebrow">02 / 视频作品</div><h2 id="dialog-title">专升本政策 · 3 分钟像素讲解</h2><p class="description">政策原文我整理过，信息是对的，但学生不看。于是设计虚拟形象「小书」，把六类考生的流程拍成像素风讲解片，按身份切章节，点哪段看哪段。</p><figure class="video-player"><video id="policy-video" controls playsinline preload="metadata" poster="site/assets/eligibility-poster.jpg"><source src="site/assets/eligibility-2026-v9.mp4" type="video/mp4">当前浏览器不支持视频播放。</video></figure><p class="note">1280×720 · 时长 03:20 · 完整配音与字幕</p><h3>按身份跳转</h3><div class="chapter-grid">`+chs+`</div><h3>为什么拍成视频</h3><ul class="case-notes"><li><strong>政策类内容有两种读者：</strong>要核对的人（会看表格）和要听懂的人（只看视频）。只做文字等于放弃后者，而后者是大多数。</li><li><strong>章节按"你是哪种人"切，不按文件顺序切。</strong>学生一进来就能跳到自己那一段。</li><li><strong>一步只给一个信息点。</strong>像素风细节少，画面里多放一个元素，观众就不知道该看哪儿。</li></ul><h3>我知道的问题</h3><ul class="case-notes"><li>像素风降低门槛，但严肃政策用卡通形象，可信度会打折——所以视频旁边必须配文字版。</li><li>3 分钟塞 9 个信息点偏密，真实场景应该拆成 3 条 1 分钟短视频。</li><li>没测过完播率，章节跳转是我对"看不下去"的解法，但没有数据证明有效。</li></ul></div>`}
+
 function bindPolicy(){var v=document.querySelector('#policy-video');if(!v)return;document.querySelectorAll('.chapter-btn').forEach(function(b){b.addEventListener('click',function(){v.currentTime=parseFloat(b.dataset.t)||0;v.play();});});v.addEventListener('timeupdate',function(){var t=v.currentTime;var els=document.querySelectorAll('.chapter-btn');var cur=0;POLICY_CHAPTERS.forEach(function(c,i){if(t>=c[1])cur=i;});els.forEach(function(x,i){x.classList.toggle('on',i===cur);});});}
-
-function posterCase(){return splitCase({
-  eyebrow:'01 / 平面设计',
-  title:'招生简章',
-  desc:'给学校做的一张招生简章：绿色主色压住版面，建筑照片托出真实校园，三个信息区只回答家长最关心的三件事——拿过什么奖、教什么课、往哪升学。成品是 A4，210×297mm、出血 216×303mm、300dpi、CMYK；建画布这一步用 AI 写了个脚本自动做。<a href="assets/poster/招生海报.psd" download>下载源文件 PSD（约 93MB）↗</a>',
-  shots:[
-    {src:'assets/poster/print-setup.jpg',label:'印刷脚本',cap:'印刷脚本 · 设标准尺寸 / 出血 / CMYK，自动出画布',detail:'<p><strong>印刷脚本——</strong>用 AI 写了一个 Photoshop 印刷脚本，把日常建画布那些机械性的操作去掉：只填画布的印刷标准尺寸、出血线大小和 CMYK 颜色模式，脚本就按印刷规范把画布、出血线一次建好，并生成外面 / 里面两份，如右图所示。</p>'},
-    {src:'assets/poster/print-output.jpg',label:'生成结果',cap:'脚本输出 · 外面 / 里面两份画布（出血 216×303mm）',detail:'<p><strong>生成结果——</strong>脚本跑完得到两个文件：外面、里面；辅助线按成品 210×297mm、出血 216×303mm 自动画好。画布结构到位之后，剩下的才是往里填内容。</p>'},
-    {src:'assets/poster/cover.jpg',label:'成品 · 正面',cap:'招生简章 · 印刷成品（A4）',detail:'<p><strong>成品——</strong>上半幅用建筑照片做视觉锚点，绿色色块从画面中部切进来，压住下半部的信息区；标题「招生简章 / Admission Brochure」居中，校徽落在左上角。三个板块（奖项荣誉 / 特色课程 / 多语言教育）左侧排文字、右侧配图片证据，底部三枚六边形标签收「小班辅导 / 封闭管理 / 多元升学」。</p>'}
-  ]
-});}
-
-function aivideoCase(){return splitCase({
-  eyebrow:'03 / AI 视频',
-  title:'AI 短剧《下一页》<span class="wip-tag">待完善</span>',
-  desc:'14 秒的图书馆夜戏。真正决定成片的不是模型，是提示词工程：先用分镜草图和白模把构图、走位、光位定死，再把参考帧、风格和动作时序拆成结构化提示词，交给即梦一段段生成。',
-  shots:[
-    {src:'assets/aivideo/cover.jpg',label:'封面',cap:'《下一页》· 图书馆闭馆前',detail:'<p><strong>封面——</strong>一张桌子两端：穿灰卫衣的女生伸手，穿黑开衫的女生坐着抬头，两个人在同一盏灯下。画面按取景器做：时间码、ISO、焦段都是印上去的，提示这是一段拍出来的戏。</p>'},
-    {src:'assets/aivideo/prompt-engineering.jpg',label:'提示词工程',cap:'即梦 · 分镜提示词工程（14 秒照片序列，21:9 实拍段）',detail:'<p><strong>提示词工程——</strong>9 张分镜参考帧按镜头顺序排成序列，提示词分三层写：①整体节奏与风格（黑边、取景框 HUD、快门声、白闪）；②以「01_到场」作实拍段最后一帧，保证动作接得上；③每段的时间码、画幅和人物姿态（0–2.5 秒 21:9 实拍、两人第一帧即对视、手扶椅背不再走动）。输出画布固定 16:9，不跟着参考帧漂移。</p>'},
-    {src:'assets/aivideo/previs-3.jpg',label:'白模预演',cap:'白模预演 · 先把走位和光位定死',detail:'<p><strong>白模预演——</strong>生成之前先用灰模摆一遍：人物站位、身体朝向、镜头高度、桌上道具的位置都先确定。白模不追求好看，只负责在上模型之前把「构图对不对、动作接不接得上」这两件事解决掉。</p>'}
-  ]
-});}
-
-function psbasicCase(){return splitCase({
-  eyebrow:'03 / 平面设计',
-  title:'平面设计 · 招生海报',
-  desc:'这张是给招生场景做的落地稿：黄底墨绿撞色、巨字压在座椅图上，下沿撕纸边，猫是单独抠出来贴进去的。练的是撞色控制、蒙版边缘和抠图。其余几张练习收在下面的相册里。',
-  shots:[
-    {src:'assets/ps/poster-rebel.jpg',label:'招生海报',cap:'招生海报 · 撞色大字报与抠图',detail:'<p><strong>招生海报——</strong>黄底墨绿撞色、巨字「招生！」压在座椅图上，下沿做撕纸边，橘猫是单独抠出来贴进去的。练撞色控制、图层蒙版边缘和抠图（毛发处保留一点杂边反而自然）。</p>'},
-  ],
-  albumFit:'contain',
-  album:[
-    {src:'assets/ps/poster-ten.jpg',cap:'海报仿作 · 蓝白渐变版式临摹'},
-    {src:'assets/ps/color-card.jpg',cap:'调色拆解 · 主色板与色相一致性'},
-    {src:'assets/ps/wallpaper.jpg',cap:'壁纸 · 长图配色练习'},
-  ],
-  note:'主图是招生落地稿，相册里是练习作品；版式参考了原作，调色参数和配色是自己重算的。'
-});}
-function portraitsCase(){
- const pair=(id)=>{
-   const f=(state)=>`<figure><a href="assets/portraits/${id}-${state}.jpg" target="_blank" rel="noopener" aria-label="查看大图（新窗口）"><img src="assets/portraits/${id}-${state}.jpg" alt="${id} · ${state==='before'?'修改前':'修改后'}" loading="lazy"></a><figcaption>${state==='before'?'修改前':'修改后'}<span>查看大图 ↗</span></figcaption></figure>`;
-   return `<div class="portrait-pair">${f('before')}${f('after')}</div>`;
- };
- return `<div class="dialog-content portrait-details"><div class="eyebrow">03 / 图像作品</div><h2 id="dialog-title">人像与纪实修图 · 修改前后对照</h2><p class="description">三组都是同一张图的修改前后对照，左修改前、右修改后，点照片可看大图。看调色方向、皮肤处理、背景分离各自把原片推到了哪里。</p>
-  <section class="portrait-section"><h3><span>01</span> 持花人像</h3><p class="note">人像调色与修图：肤色提亮、暗部压住、整体偏暖</p>${pair('flower')}</section>
-  <section class="portrait-section"><h3><span>02</span> 秋日街角 · 环卫工</h3><p class="note">纪实调色：压黄、冷灰、暗部提亮</p>${pair('street')}</section>
-  <section class="portrait-section"><h3><span>03</span> 人物抠图</h3><p class="note">背景分离：横构图原片到竖版纯色背景成片</p>${pair('cutout')}</section>
-  </div>`;
-}
-
 
 /* 作品详情：分栏按钮交互（左=缩略按钮+当前模块说明，右=放大图；两作品统一风格） */
 function splitCase(o){
@@ -100,37 +54,71 @@ function splitCase(o){
         +'<div class="work-includes"><h3>这一屏在讲什么</h3><div class="shot-detail-stack">'+details+'</div></div>'
       +'</div>'
       +'<div class="work-right"><figure class="shot-preview">'
-        +'<a id="shot-preview-link" href="'+first.src+'" target="_blank" rel="noopener" aria-label="查看大图（新窗口）">'
-        +'<img id="shot-preview-img" src="'+first.src+'" alt="'+(first.cap||'')+'"></a>'
+        +'<img id="shot-preview-img" src="'+first.src+'" alt="'+(first.cap||'')+'">'
         +'<figcaption id="shot-preview-cap">'+(first.cap||'')+'</figcaption>'
       +'</figure></div>'
     +'</div>'
-    +(o.album&&o.album.length?('<div class="album"><h3>相册 · 其他练习</h3><div class="album-grid'+(o.albumFit==='contain'?' is-contain':'')+'">'+o.album.map(function(a){return '<figure><a href="'+a.src+'" target="_blank" rel="noopener" aria-label="查看大图（新窗口）"><img src="'+a.src+'" alt="'+a.cap+'" loading="lazy"></a><figcaption>'+a.cap+'</figcaption></figure>';}).join('')+'</div></div>'):'')
-    +(o.note?('<p class="note">'+o.note+'</p>'):'')
+    +'<p class="note">'+o.note+'</p>'
   +'</div>';
 }
 function guideCase(){return splitCase({
-  eyebrow:'02 / 信息产品',
-  title:'学习规划指南 · 专升本信息服务站',
-  desc:'把散在各处的升学信息收拢成三个能查的模块：小初阶段、专升本行情数据、专升本投档线查询。点左侧按钮，右边看大图、下面读这一屏在讲什么。',
+  eyebrow:'01 / 信息产品',
+  title:'升学指南 · 专升本信息服务站',
+  desc:'把散在各处的专升本信息收拢成三个能查的模块：行情、投档线、资格流程。点左侧按钮，右边看大图、下面读这一屏在讲什么。',
   shots:[
-    {src:'assets/guide-private.jpg',label:'小初阶段',cap:'小初阶段 · 省市区三级筛选，逐校看范围与名额',detail:'<p><strong>小初阶段 · 小学 / 初中——</strong>31 个省级行政区、289 条逐校记录：每所学校的小学／初中分别写清“招生范围”和“对外招生名额”，可按省、市、区三级筛选，也能按学段只看有对外计划的学校。原文写明的跨区人数单独标出来，没公布的写“未单列”，不做估算。<a href="site/private.html" target="_blank" rel="noopener">打开查询页 ↗</a></p>'},
-    {src:'assets/guide-shot1.jpg',label:'行情数据 · 专升本',cap:'行情数据 · 专升本 · 三年趋势，报考涨、公办缩',detail:'<p><strong>行情数据 · 专升本——</strong>把 2024—2026 三年报考人数、招生计划、公办/民办占比做进一张趋势图，先看今年整体是变难还是变容易，再决定冲哪类学校。</p>'},
-    {src:'assets/guide-shot3.jpg',label:'投档线查询 · 专升本',cap:'投档线查询 · 专升本 · 按年份/院校/专业筛选',detail:'<p><strong>投档线查询 · 专升本——</strong>按年份、院校、专业三维筛选，直接回答“我这个专业多少分能上”。表里含院校、专业、投档最低分，可按分数从高到低排序。</p>'}
-  ]
+    {src:'assets/guide-shot1.jpg',label:'行情数据',cap:'行情数据 · 三年趋势，报考涨、公办缩',detail:'<p><strong>行情数据——</strong>把 2024—2026 三年报考人数、招生计划、公办/民办占比做进一张趋势图，先看今年整体是变难还是变容易，再决定冲哪类学校。</p>'},
+    {src:'assets/guide-shot3.jpg',label:'投档线查询',cap:'投档线查询 · 按年份/院校/专业筛选',detail:'<p><strong>投档线查询——</strong>按年份、院校、专业三维筛选，直接回答“我这个专业多少分能上”。表里含院校、专业、投档最低分，可按分数从高到低排序。</p>'},
+    {src:'assets/guide-shot4.jpg',label:'资格与流程',cap:'资格与流程 · 视频按身份跳章节',detail:'<p><strong>资格与流程——</strong>六类考生身份（统考/校荐/自荐/建档立卡/退役士兵/大赛保送）逐条拆：能不能报、什么时候报、和谁一起录，并配视频按身份跳章节。</p>'}
+  ],
+  note:'点击左侧任意按钮，右侧大图与下方说明会一起切换到对应模块；数据为静态，每年政策变动靠人工更新，仅覆盖山东。'
 });}
+function policyCase(){
+  var chs=POLICY_CHAPTERS.map(function(c,i){return '<button type="button" class="chapter-btn" data-t="'+c[1]+'"><span class="ct">'+c[0]+'</span><span class="cn">'+c[2]+'</span></button>';}).join('');
+  return `<div class="dialog-content video-details">
+  <div class="eyebrow">02 / 视频作品</div>
+  <h2 id="dialog-title">专升本政策 · 3 分钟像素讲解</h2>
+  <p class="description">政策原文我整理过，信息是对的，但学生不看。于是设计虚拟形象「小书」，把六类考生的流程拍成像素风讲解片，按身份切章节，点哪段看哪段。</p>
 
-function policyCase(){return splitCase({
-  eyebrow:'04 / 视频作品',
-  title:'招生政策 · 3 分钟像素讲解',
-  desc:'政策原文信息是对的，但学生不看。于是设计虚拟形象「小书」，把六类考生的流程拍成像素风讲解片，按身份切章节。',
-  shots:[
-    {src:'site/assets/eligibility-poster.jpg',label:'成片封面',cap:'成片封面 · 1280×720 · 时长 03:20',detail:'<p><strong>成片封面——</strong>封面就是全片的基调：小书站在画面中间，后面排开六类考生的章节。像素风不是装饰，是把「政策」这件严肃的事降到学生愿意点开的门槛。</p>'},
-    {src:'assets/policy-frame1.jpg',label:'虚拟形象 · 小书',cap:'虚拟形象 · 小书（像素风串场讲解员）',detail:'<p><strong>虚拟形象 · 小书——</strong>一个像素风小人，负责把每一类考生的流程串起来。政策内容严肃又枯燥，用稳定的角色能把九段流程串成一条线，观众记住的是“小书讲的第几类”，而不是一堆散点。</p><ul><li><strong>统一画风：</strong>固定像素配色与造型，全片视觉一致，先降打开门槛。</li><li><strong>角色即线索：</strong>六类考生由同一个角色串讲，身份切换不跳戏。</li><li><strong>讲出人味：</strong>把政策条款转成“小书跟你讲”，家长学生才听得进去。</li></ul>'},
-    {src:'assets/policy-frame2.jpg',label:'分镜脚本',cap:'分镜脚本 · 按身份拆 9 章',detail:'<p><strong>分镜脚本——</strong>按六类考生身份拆成 9 个章节，一步只给一个信息点：先定「小书」的像素造型与配色，再按身份拆章节顺序，最后用 AI 首尾帧生成 1280×720 的像素风成片，含配音与字幕。</p>'}
-  ]
-});}
+  <section class="detail-section">
+    <h3 class="section-tag">虚拟形象 · 小书</h3>
+    <div class="char-block">
+      <figure class="char-fig"><img src="assets/policy-frame1.jpg" alt="虚拟形象「小书」人物设定"></figure>
+      <div class="char-text">
+        <p>「小书」是这条讲解片的串场讲解员——一个像素风小人，负责把每一类考生的流程讲清楚。政策内容严肃又容易枯燥，用稳定的虚拟角色能把九段流程串成一条线，观众记住的是“小书讲的第几类”，而不是一堆零散的知识点。</p>
+        <ul class="case-notes">
+          <li><strong>统一画风：</strong>固定像素配色与造型，全片视觉一致，先把打开门槛降下来。</li>
+          <li><strong>角色即线索：</strong>六类考生由同一个角色串讲，身份切换不跳戏。</li>
+          <li><strong>讲出人味：</strong>把“政策条款”转成“小书跟你讲”，家长学生才听得进去。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
+  <section class="detail-section">
+    <h3 class="section-tag">流程介绍 · 怎么做出来的</h3>
+    <ol class="process-steps">
+      <li><em>01</em><div><b>角色设定</b>先定「小书」的像素造型与配色，定下全片视觉基调。</div></li>
+      <li><em>02</em><div><b>分镜脚本</b>按六类考生身份拆成 9 个章节，一步只给一个信息点。</div></li>
+      <li><em>03</em><div><b>视频生成</b>用 AI 首尾帧生成像素风成片，1280×720，含配音与字幕。</div></li>
+    </ol>
+    <div class="process-gallery">
+      <figure><img src="assets/policy-frame1.jpg" alt="角色设定 · 小书"><figcaption>角色设定 · 小书</figcaption></figure>
+      <figure><img src="assets/policy-frame2.jpg" alt="分镜脚本 · 9 章"><figcaption>分镜脚本 · 9 章</figcaption></figure>
+      <figure><img src="assets/policy-frame3.jpg" alt="视频生成 · 成片"><figcaption>视频生成 · 成片</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="detail-section">
+    <h3 class="section-tag">时间轴 · 跳到你关心的部分</h3>
+    <figure class="video-player"><video id="policy-video" controls playsinline preload="metadata" poster="site/assets/eligibility-poster.jpg"><source src="site/assets/eligibility-2026-v9.mp4" type="video/mp4">当前浏览器不支持视频播放。</video></figure>
+    <p class="note">1280×720 · 时长 03:20 · 完整配音与字幕</p>
+    <div class="chapter-grid">`+chs+`</div>
+    <p class="note">点击章节后，视频从对应位置播放；播放时右侧章节会高亮你正在看的那一段。</p>
+  </section>
+
+  <p class="note">边界：像素风降低门槛，但严肃政策仍需配文字版；3 分钟塞 9 个点偏密，真实场景应拆成 3 条短视频；未测完播率，章节跳转是解法但暂无数据验证。</p>
+</div>`;
+}
 dialog.addEventListener('click',function(e){
   var btn=e.target.closest('.shot-btn');
   if(btn){
@@ -139,8 +127,7 @@ dialog.addEventListener('click',function(e){
     var idx=btn.dataset.idx;
     var img=wrap.querySelector('#shot-preview-img');
     var cap=wrap.querySelector('#shot-preview-cap');
-    if(img){img.src=btn.dataset.full;img.alt=btn.dataset.cap||'';
-      var link=wrap.querySelector('#shot-preview-link');if(link)link.href=btn.dataset.full;}
+    if(img){img.src=btn.dataset.full;img.alt=btn.dataset.cap||'';}
     if(cap){cap.textContent=btn.dataset.cap||'';}
     wrap.querySelectorAll('.shot-btn').forEach(function(b){b.classList.toggle('is-active',b===btn);});
     wrap.querySelectorAll('.shot-detail').forEach(function(d){d.classList.toggle('is-show',d.dataset.idx===idx);});
@@ -152,16 +139,10 @@ document.querySelectorAll('.work-tab').forEach(function(tab){
   tab.addEventListener('click',function(){
     var row=tab.closest('.project-row');
     if(!row)return;
-    if(tab.dataset.before||tab.dataset.after){
-      var cb=row.querySelector('.cover-before'),ca=row.querySelector('.cover-after');
-      if(cb&&tab.dataset.before){cb.src=tab.dataset.before;cb.alt=(tab.dataset.cap||'')+' · 修改前';}
-      if(ca&&tab.dataset.after){ca.src=tab.dataset.after;ca.alt=(tab.dataset.cap||'')+' · 修改后';}
-    }else{
-      var cover=row.querySelector('.protected-cover');
-      if(cover){cover.src=tab.dataset.cover;cover.alt=tab.dataset.cap||'';}
-    }
+    var cover=row.querySelector('.protected-cover');
+    if(cover){cover.src=tab.dataset.cover;cover.alt=tab.dataset.cap||'';}
     var cap=row.querySelector('.visual-caption');
-    if(cap){cap.innerHTML=(tab.dataset.cap||tab.textContent)+'<span>↗</span>';}
+    if(cap){cap.innerHTML=tab.textContent+'<span>↗</span>';}
     row.querySelectorAll('.work-tab').forEach(function(b){b.classList.toggle('is-active',b===tab);});
   });
 });
