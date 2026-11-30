@@ -23,7 +23,7 @@
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
   line-height:1.6;padding:56px 24px 90px}
 .mg *{box-sizing:border-box;margin:0;padding:0}
-.mg a{cursor:pointer}
+.mg a,.mg c{cursor:pointer}
 .mg .wrap{max-width:1000px;margin:0 auto}
 .mg header{margin-bottom:40px}
 .mg .kicker{font-size:12px;letter-spacing:.22em;color:var(--accent);font-weight:700}
@@ -34,7 +34,7 @@
 .mg .section-title{display:flex;align-items:baseline;gap:12px;margin:46px 0 18px}
 .mg .section-title h2{font-size:20px}
 .mg .section-title span{font-size:12px;color:var(--sub);letter-spacing:.1em}
-.mg .case{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(31,36,48,.05);max-width:660px;cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+.mg .case{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(31,36,48,.05);margin-bottom:26px;cursor:zoom-in;transition:transform .2s,box-shadow .2s}
 .mg .case:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(31,36,48,.10)}
 .mg .cover{display:grid;grid-template-columns:1fr 1fr}
 .mg .cover-img{background:#fff;display:flex;align-items:center;justify-content:center;padding:28px;border-right:1px solid var(--line);min-height:360px}
@@ -47,7 +47,6 @@
 .mg .view-btn:hover{background:var(--accent)}
 .mg .count{font-size:12px;color:var(--accent);margin-top:6px}
 @media(max-width:760px){.mg .cover{grid-template-columns:1fr}.mg .cover-img{border-right:none;border-bottom:1px solid var(--line)}.mg{padding:36px 16px 60px}}
-/* 放大图弹窗：清爽样式，非黑白粗框 */
 #mgDialog{border:none;border-radius:14px;padding:14px;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.28);max-width:min(92vw,920px);max-height:92vh}
 #mgDialog::backdrop{background:rgba(20,22,28,.72)}
 #mgDialog img{display:block;max-width:100%;max-height:82vh;object-fit:contain;border-radius:8px}
@@ -59,19 +58,46 @@
   <header>
     <div class="kicker">PORTFOLIO · SELECTED WORK</div>
     <h1>美工作品集</h1>
-    <p class="lead">豆袋沙发产品图：白底产品图与产品主图。点击图片查看放大图。</p>
+    <p class="lead">白底产品图作入口，点击任意产品图查看放大成品。</p>
     <div class="hint">操作提示：<b>点击产品图</b>查看放大图</div>
   </header>
 
   <div class="section-title"><h2>家居系列</h2><span>HOME / SOFA</span></div>
-
-  <div class="case" id="c1" onclick="mgZoom('assets/sofa-main.jpg')">
+  <div class="case" onclick="mgZoom('assets/sofa-main.jpg')">
     <div class="cover">
       <div class="cover-img"><img src="assets/white-sofa.jpg" alt="豆袋沙发白底产品图"></div>
       <div class="cover-meta">
         <span class="tag">CASE 01</span>
         <h3>豆袋沙发 · 家居系列</h3>
         <p>白底产品图 → 产品主图，点击放大查看细节。</p>
+        <div class="count">点击图片查看放大图</div>
+        <button class="view-btn" type="button">查看大图 ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title"><h2>个护系列</h2><span>PERSONAL CARE / FUYU</span></div>
+  <div class="case" onclick="mgZoom('assets/fuyu-rose-main.jpg')">
+    <div class="cover">
+      <div class="cover-img"><img src="assets/white-fuyu.jpg" alt="馥予私护慕斯白底产品图"></div>
+      <div class="cover-meta">
+        <span class="tag">CASE 02</span>
+        <h3>馥予私护慕斯 · 个护系列</h3>
+        <p>白底产品图 → 产品主图，点击放大查看细节。</p>
+        <div class="count">点击图片查看放大图</div>
+        <button class="view-btn" type="button">查看大图 ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title"><h2>促销海报 · 狗粮</h2><span>POSTER / PET FOOD</span></div>
+  <div class="case" onclick="mgZoom('assets/poster.jpg')">
+    <div class="cover">
+      <div class="cover-img"><img src="assets/dogfood-orange.png" alt="狗粮产品图"></div>
+      <div class="cover-meta">
+        <span class="tag">CASE 03</span>
+        <h3>双十二狗粮促销海报</h3>
+        <p>产品图 → 促销海报成品，点击放大查看。</p>
         <div class="count">点击图片查看放大图</div>
         <button class="view-btn" type="button">查看大图 ↗</button>
       </div>
