@@ -6,15 +6,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>董加伟 / David｜作品集</title>
 <meta name="description" content="董加伟 David 的作品集：电商视觉与运营实践，含家居、个护、宠物食品三类商品图与促销海报。">
-<meta name="theme-color" content="#f4f1ea">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg">
 <style>
 :root{
-  --bg:#f4f1ea;          /* 页面纸色背景 */
-  --paper:#fbfaf6;       /* 卡片纸色 */
+  --bg:#ffffff;          /* 页面白底（旧版1风格，去掉浅粉） */
+  --paper:#ffffff;       /* 卡片白底 */
   --ink:#26251f;         /* 主文字 */
   --sub:#7a7569;         /* 次要文字 */
-  --line:#ded8cc;        /* 描边 */
+  --line:#e6e6e7;        /* 描边 */
   --accent:#b07d4b;      /* 赭石强调色 */
 }
 *{box-sizing:border-box}
@@ -28,7 +28,7 @@ img{display:block;max-width:100%}
 .wrap{max-width:1160px;margin:0 auto}
 
 /* ---------- 顶部导航（原班人马，去掉夜间模式按钮） ---------- */
-.masthead{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.94);
+.masthead{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .masthead .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .menu-toggle{width:34px;height:34px;border:1px solid var(--line);background:transparent;
@@ -52,7 +52,7 @@ img{display:block;max-width:100%}
 .hero-word.left{text-align:right}
 .hero-word.right{font-weight:400;-webkit-text-stroke:1.5px var(--ink);color:transparent;text-align:left}
 .hero-poster{width:min(52vw,620px);position:relative}
-.hero-poster img{width:100%;height:auto;border:1px solid var(--line);box-shadow:0 14px 40px rgba(40,30,20,.12)}
+.hero-poster img{width:100%;height:auto;border:0;box-shadow:0 18px 50px rgba(20,15,10,.18),0 3px 10px rgba(20,15,10,.08)}
 .hero-side{grid-column:1/-1;display:flex;justify-content:flex-end;margin-top:2px}
 .hero-side span{font-family:"Courier New",ui-monospace,monospace;font-size:9px;letter-spacing:3px;color:var(--sub)}
 @media(max-width:760px){
@@ -144,9 +144,9 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:44px 24px 56px;d
 
   <!-- 案例 01 家居系列：全（白底/主题/主图/附图/SKU/详情） -->
   <article class="case">
-    <div class="case-title"><span class="no">01</span><h3>豆袋沙发 · 家居系列</h3></div>
+    <div class="case-title"><span class="no">01</span><h3>沙发 · 家居系列</h3></div>
     <div class="case-body">
-      <figure class="case-figure" data-zoom="assets/sofa-main.jpg"><img src="assets/sofa-main.jpg" alt="豆袋沙发主图"></figure>
+      <figure class="case-figure" data-zoom="assets/shafa-main-final.jpg"><img src="assets/shafa-main-final.jpg" alt="沙发主图"></figure>
       <div class="case-info">
         <span class="tag">HOME / SOFA</span>
         <p>围绕家居商品，完成白底图、场景主图、多色附图与长图详情的一套电商视觉练习。</p>
@@ -163,8 +163,8 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:44px 24px 56px;d
       <figure class="case-figure" data-zoom="assets/fuyu-rose-main.jpg"><img src="assets/fuyu-rose-main.jpg" alt="馥予私护慕斯主图"></figure>
       <div class="case-info">
         <span class="tag">PERSONAL CARE / FUYU</span>
-        <p>个护商品的主图与详情图练习：突出产品主体，统一画面色调与卖点排版。</p>
-        <div class="type-list"><span>白底图</span><span>主图</span><span>详情图</span></div>
+        <p>个护商品的白底图与主图练习：突出产品主体，统一画面色调与卖点排版。</p>
+        <div class="type-list"><span>白底图</span><span>主图</span></div>
         <button class="detail-btn" data-case="fuyu">查看作品详情 <span>↗</span></button>
       </div>
     </div>
@@ -174,7 +174,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:44px 24px 56px;d
   <article class="case">
     <div class="case-title"><span class="no">03</span><h3>双十二狗粮促销海报</h3></div>
     <div class="case-body">
-      <figure class="case-figure" data-zoom="assets/dogfood-orange.png"><img src="assets/dogfood-orange.png" alt="狗粮产品图"></figure>
+      <figure class="case-figure" data-zoom="assets/poster.jpg"><img src="assets/poster.jpg" alt="双十二狗粮促销海报"></figure>
       <div class="case-info">
         <span class="tag">POSTER / PET FOOD</span>
         <p>以宠物食品为对象，把商品信息整理成促销海报，练习卖点层级与活动氛围表达。</p>
@@ -198,23 +198,22 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:44px 24px 56px;d
 <script>
 /* ---------- 三个案例的图组：白底→主题→主图→附图→SKU→详情（有才放） ---------- */
 const CASES={
-  sofa:{title:'豆袋沙发 · 家居系列',lead:'白底图 → 主图 → 多色附图 → 组合图 → 长图详情，家居系列的一套完整练习。',shots:[
+  sofa:{title:'沙发 · 家居系列',lead:'白底图 → 主图 → 多色附图 → 组合图 → 长图详情，家居系列的一套完整练习。',shots:[
     {src:'assets/white-sofa.jpg',label:'白底背景',desc:'白底产品图，作为整套视觉的入口。'},
-    {src:'assets/sofa-main.jpg',label:'主题 / 主图',desc:'场景主图，把产品放进家居氛围里。'},
+    {src:'assets/shafa-main-final.jpg',label:'主题 / 主图',desc:'场景主图，把产品放进家居氛围里。'},
     {src:'assets/sofa-black.jpg',label:'附图 · 黑',desc:'黑色款附图，统一构图与光线。'},
     {src:'assets/sofa-gray.jpg',label:'附图 · 灰',desc:'灰色款附图，保持系列观感一致。'},
     {src:'assets/sofa-green.jpg',label:'附图 · 绿',desc:'绿色款附图，补齐颜色选择。'},
     {src:'assets/attach1.jpg',label:'SKU',desc:'规格展示图，说明可选款式与尺寸。'},
     {src:'assets/sofa-detail.png',label:'详情图',desc:'长图详情，按顺序讲清卖点与参数。'}
   ]},
-  fuyu:{title:'馥予私护慕斯 · 个护系列',lead:'只做白底、主图与详情图三部分，聚焦产品主体与卖点排版。',shots:[
+  fuyu:{title:'馥予私护慕斯 · 个护系列',lead:'白底图与主图两部分，聚焦产品主体与卖点排版。',shots:[
     {src:'assets/white-fuyu.jpg',label:'白底背景',desc:'白底产品图，交代产品外形。'},
-    {src:'assets/fuyu-rose-main.jpg',label:'主题 / 主图',desc:'主图突出产品，统一画面色调。'},
-    {src:'assets/fuyu-detail.png',label:'详情图',desc:'长图详情，按卖点逐段排版。'}
+    {src:'assets/fuyu-rose-main.jpg',label:'主题 / 主图',desc:'主图突出产品，统一画面色调。'}
   ]},
-  poster:{title:'双十二狗粮促销海报',lead:'只有产品图与促销海报两张，练习把商品信息转成活动海报。',shots:[
-    {src:'assets/dogfood-orange.png',label:'产品图',desc:'狗粮产品素材图。'},
-    {src:'assets/poster.jpg',label:'促销海报',desc:'双十二活动海报成品，突出折扣与卖点。'}
+  poster:{title:'双十二狗粮促销海报',lead:'以促销海报为主，练习把商品信息转成活动海报。',shots:[
+    {src:'assets/poster.jpg',label:'促销海报',desc:'双十二活动海报成品，突出折扣与卖点。'},
+    {src:'assets/dogfood-orange.png',label:'产品图',desc:'狗粮产品素材图。'}
   ]}
 };
 
