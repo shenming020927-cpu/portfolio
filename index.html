@@ -122,6 +122,30 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:44px 24px 56px;d
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;
   padding:10px 18px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- PSD 源文件区：左叠放图 / 右文件列表 / 下下载 ---------- */
+.psd-section{border-top:1px solid var(--line);padding:30px 24px 40px;max-width:1160px;margin:0 auto}
+.psd-section .case-title{margin-bottom:18px}
+.psd-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:center}
+.psd-stack{margin:0;border:1px solid var(--line);background:#fff;padding:14px;cursor:zoom-in}
+.psd-stack img{width:100%;height:auto;display:block}
+.psd-filelist{display:flex;flex-direction:column;gap:14px}
+.psd-file{display:flex;align-items:center;gap:16px;border:1px solid var(--line);background:var(--paper);padding:12px 14px;cursor:pointer;transition:border-color .18s,transform .18s}
+.psd-file:hover{border-color:var(--accent);transform:translateY(-2px)}
+.psd-file img{width:64px;height:64px;object-fit:cover;border:1px solid var(--line);background:#fff;flex:none}
+.psd-file .meta{min-width:0}
+.psd-file .name{font-size:17px;font-weight:600;line-height:1.35;word-break:break-all}
+.psd-file .name small{font-size:12px;font-weight:400;color:var(--sub);margin-left:8px}
+.psd-file .sub{font-size:12px;color:var(--sub);margin-top:3px}
+.psd-file .go{margin-left:auto;font-size:11px;font-family:"Courier New",ui-monospace,monospace;color:var(--accent);border:1px solid var(--accent);padding:3px 8px;white-space:nowrap}
+.psd-dl-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:26px}
+.psd-dl{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:11px 14px;background:var(--paper);text-decoration:none;transition:border-color .18s}
+.psd-dl:hover{border-color:var(--accent)}
+.psd-dl .ico{font-family:"Courier New",ui-monospace,monospace;font-size:11px;font-weight:700;color:#fff;background:#3a6ff7;padding:5px 7px;line-height:1;flex:none}
+.psd-dl .nm{font-size:13px;color:var(--ink);min-width:0;word-break:break-all}
+.psd-dl .sz{margin-left:auto;font-size:12px;color:var(--sub);white-space:nowrap}
+.psd-note{font-size:12px;color:var(--sub);line-height:1.9;margin-top:18px}
+@media(max-width:760px){.psd-grid{grid-template-columns:1fr;gap:18px}.psd-dl-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -195,6 +219,27 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:44px 24px 56px;d
       </div>
     </div>
   </article>
+
+  <!-- PSD 源文件：四份可编辑工程 -->
+  <section class="psd-section" id="psd-files">
+    <div class="case-title"><span class="no">04</span><h3>PSD 源文件 · 四份可编辑工程</h3></div>
+    <div class="psd-grid">
+      <figure class="psd-stack" data-zoom="assets/psd2/stack.jpg"><img src="assets/psd2/stack.jpg" alt="四份 PSD 源文件叠放预览"></figure>
+      <div class="psd-filelist">
+        <a class="psd-file" href="assets/psd2/dogfood-poster.psd" download><img src="assets/psd2/dogfood-poster.jpg" alt="狗粮海报.psd 缩略图"><div class="meta"><div class="name">狗粮海报.psd<small>25.51 MB</small></div><div class="sub">双十二狗粮促销海报 · 750×1000</div></div><span class="go">下载 ↗</span></a>
+        <a class="psd-file" href="assets/psd2/yinyu-main.psd" download><img src="assets/psd2/yinyu-main.jpg" alt="灵音主图.psd 缩略图"><div class="meta"><div class="name">灵音主图.psd<small>28.32 MB</small></div><div class="sub">灵音耳机主图 · 1536×1536</div></div><span class="go">下载 ↗</span></a>
+        <a class="psd-file" href="assets/psd2/rose-main.psd" download><img src="assets/psd2/rose-main.jpg" alt="玫瑰主图.psd 缩略图"><div class="meta"><div class="name">玫瑰主图.psd<small>5.76 MB</small></div><div class="sub">馥予私护慕斯主图 · 800×800</div></div><span class="go">下载 ↗</span></a>
+        <a class="psd-file" href="assets/psd2/sofa-all.psd" download><img src="assets/psd2/sofa-all.jpg" alt="沙发全部.psd 缩略图"><div class="meta"><div class="name">沙发全部.psd<small>29.35 MB</small></div><div class="sub">懒人沙发主图 · 800×800</div></div><span class="go">下载 ↗</span></a>
+      </div>
+    </div>
+    <div class="psd-dl-list">
+      <a class="psd-dl" href="assets/psd2/rose-main.psd" download><span class="ico">Ps</span><span class="nm">玫瑰主图.psd</span><span class="sz">5.76 MB</span></a>
+      <a class="psd-dl" href="assets/psd2/yinyu-main.psd" download><span class="ico">Ps</span><span class="nm">灵音主图.psd</span><span class="sz">28.32 MB</span></a>
+      <a class="psd-dl" href="assets/psd2/dogfood-poster.psd" download><span class="ico">Ps</span><span class="nm">狗粮海报.psd</span><span class="sz">25.51 MB</span></a>
+      <a class="psd-dl" href="assets/psd2/sofa-all.psd" download><span class="ico">Ps</span><span class="nm">沙发全部.psd</span><span class="sz">29.35 MB</span></a>
+    </div>
+    <p class="psd-note">四份都是分层 PSD 源文件，点文件名或下载条可直接下载。点击左侧叠放图可放大查看。</p>
+  </section>
 </main>
 
 <footer><div class="signature">
