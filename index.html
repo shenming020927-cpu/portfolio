@@ -4,128 +4,31 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>董加伟 / David｜作品集</title>
-<meta name="description" content="董加伟 David 的作品集：电商视觉与运营实践，含家居、个护、宠物食品三类商品图与促销海报。">
+<title>PSD 源文件 · 董加伟 / David</title>
+<meta name="description" content="董加伟 David 的作品集：四份可编辑 PSD 源文件（狗粮海报、灵音主图、玫瑰主图、沙发全部）。">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg">
 <style>
 :root{
-  --bg:#ffffff;          /* 页面白底（旧版1风格，去掉浅粉） */
-  --paper:#ffffff;       /* 卡片白底 */
-  --ink:#26251f;         /* 主文字 */
-  --sub:#7a7569;         /* 次要文字 */
-  --line:#e6e6e7;        /* 描边 */
-  --accent:#b07d4b;      /* 赭石强调色 */
+  --bg:#ffffff;
+  --paper:#ffffff;
+  --ink:#26251f;
+  --sub:#7a7569;
+  --line:#e6e6e7;
+  --accent:#b07d4b;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
   line-height:1.7;-webkit-font-smoothing:antialiased}
-button,a{-webkit-tap-highlight-color:transparent}
-a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.wrap{max-width:1160px;margin:0 auto}
-
-/* ---------- 顶部导航（原班人马，去掉夜间模式按钮） ---------- */
-.masthead{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.masthead .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.menu-toggle{width:34px;height:34px;border:1px solid var(--line);background:transparent;
-  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;padding:0 8px}
-.menu-toggle span{display:block;width:17px;height:1.5px;background:var(--ink)}
-.menu-toggle span:last-child{width:11px}
-.wordmark{font-size:16px;font-weight:700;letter-spacing:-.2px;position:absolute;left:50%;transform:translateX(-50%)}
-.share-btn{width:34px;height:34px;border:1px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center}
-.share-btn svg{width:17px;height:17px}
-#site-nav{position:absolute;top:64px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 0}
-#site-nav[hidden]{display:none}
-#site-nav a{display:block;padding:11px 24px;font-size:14px;border-bottom:1px solid var(--line)}
-#site-nav a:last-child{border-bottom:0}
-#site-nav a span{float:right;color:var(--sub);font-size:12px}
-
-/* ---------- 首屏：上方 David 大字 + 下方牛皮纸关于我图 ---------- */
-.hero{padding:18px 24px 40px}
-.hero-name{text-align:center;font-family:"Helvetica Neue",Arial,sans-serif;
-  font-size:clamp(64px,11vw,150px);font-weight:700;letter-spacing:-8px;line-height:.9;
-  color:var(--ink);user-select:none;margin:0 0 12px}
-.hero-name .solid{color:var(--ink)}
-.hero-name .outline{font-weight:400;-webkit-text-stroke:1.5px var(--ink);color:transparent}
-.hero-poster{width:min(100%,1920px);margin:0 auto;position:relative}
-.hero-poster img{width:100%;height:auto;border:0;box-shadow:0 18px 50px rgba(20,15,10,.18),0 3px 10px rgba(20,15,10,.08)}
-.hero-side{display:flex;justify-content:flex-end;max-width:1080px;margin:2px auto 0}
-.hero-side span{font-family:"Courier New",ui-monospace,monospace;font-size:9px;letter-spacing:3px;color:var(--sub)}
-@media(max-width:760px){
-  .hero-name{font-size:clamp(48px,18vw,90px);letter-spacing:-4px}
-  .hero-poster{width:100%}
-  .hero-side{justify-content:center}
-}
-
-/* ---------- 作品区标题 ---------- */
-.section-head{padding:8px 24px;margin:18px auto 6px;max-width:1160px;display:flex;align-items:baseline;gap:12px}
-.section-head h2{font-size:17px;font-weight:700;margin:0;letter-spacing:.5px}
-.section-head span{font-family:"Courier New",ui-monospace,monospace;font-size:11px;color:var(--sub);letter-spacing:1px}
-
-/* ---------- 案例：标题不变 / 图左描述右 / 展示主图 ---------- */
-.case{border-top:1px solid var(--line);padding:22px 24px 30px;max-width:1160px;margin:0 auto}
-.case-title{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
-.case-title h3{font-size:19px;font-weight:700;margin:0}
-.case-title .no{font-family:"Courier New",ui-monospace,monospace;font-size:11px;color:var(--accent);letter-spacing:1px}
-.case-body{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-.case-figure{margin:0;background:#fff;border:1px solid var(--line);padding:12px;display:flex;align-items:center;justify-content:center;min-height:300px;cursor:zoom-in}
-.case-figure img{width:100%;height:auto;object-fit:contain;max-height:420px}
-.case-info .tag{display:inline-block;font-size:11px;letter-spacing:.12em;color:var(--accent);border:1px solid var(--accent);padding:3px 10px;margin-bottom:14px}
-.case-info p{font-size:14px;color:var(--sub);line-height:1.9;margin:0 0 12px}
-.case-info .type-list{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
-.case-info .type-list span{font-size:11px;border:1px solid var(--line);padding:4px 9px;color:var(--sub);background:var(--paper)}
-.detail-btn{display:inline-flex;align-items:center;gap:10px;margin-top:12px;background:var(--ink);color:#fff;
-  border:none;padding:13px 24px;font-size:15px;font-weight:600}
-.detail-btn span{font-size:18px}
-.detail-btn:hover{background:var(--accent)}
-.psd-downloads{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.psd-link{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);padding:8px 12px;
-  font-size:12px;color:var(--ink);text-decoration:none;background:transparent}
-.psd-link .psd-ico{font-family:"Courier New",ui-monospace,monospace;font-size:10px;border:1px solid currentColor;padding:1px 5px;letter-spacing:.5px}
-.psd-link small{color:var(--sub);font-size:11px}
-.psd-link:hover{border-color:var(--accent);color:var(--accent)}
-@media(max-width:760px){.case-body{grid-template-columns:1fr;gap:18px}.case-figure{min-height:0}}
-
-/* ---------- 页脚：书法签名 ---------- */
-footer{border-top:1px solid var(--line);margin-top:50px;padding:44px 24px 56px;display:flex;justify-content:center}
-.signature{display:flex;gap:26px;align-items:flex-start}
-.sig-col{writing-mode:vertical-rl;text-orientation:upright;font-family:"Songti SC","STSong",serif;
-  font-size:26px;letter-spacing:8px;line-height:1;color:var(--ink)}
-.seal{width:30px;height:30px;background:#a8402f;color:#fff;font-family:"Songti SC",serif;
-  font-size:12px;display:flex;align-items:center;justify-content:center;line-height:1.05;text-align:center;margin-top:6px}
-
-/* ---------- 详情弹窗 ---------- */
-#detailDialog{border:none;padding:0;background:var(--paper);max-width:min(92vw,900px);max-height:90vh;width:900px}
-#detailDialog::backdrop{background:rgba(30,26,20,.7)}
-.dlg-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:2}
-.dlg-head b{font-size:14px}
-.dlg-head button{border:1px solid var(--line);background:transparent;padding:5px 12px;font-size:13px}
-.dlg-body{padding:20px;overflow:auto;max-height:calc(90vh - 58px)}
-.dlg-body h3{font-size:18px;margin:0 0 4px}
-.dlg-body .lead{font-size:13px;color:var(--sub);margin:0 0 18px}
-.shot{display:grid;grid-template-columns:210px 1fr;gap:18px;border-top:1px solid var(--line);padding:16px 0;align-items:center}
-.shot:first-of-type{border-top:0}
-.shot img{width:100%;height:auto;border:1px solid var(--line);background:#fff}
-.shot .lbl{font-family:"Courier New",ui-monospace,monospace;font-size:12px;color:var(--accent);letter-spacing:.5px;margin-bottom:6px}
-.shot .desc{font-size:12px;color:var(--sub);line-height:1.8}
-@media(max-width:640px){.shot{grid-template-columns:1fr;gap:8px}}
-
-/* ---------- 放大图弹窗 ---------- */
-#zoomDialog{border:none;padding:14px;background:#fff;max-width:min(94vw,1100px);max-height:94vh}
-#zoomDialog::backdrop{background:rgba(20,18,14,.88)}
-#zoomDialog img{display:block;max-width:100%;max-height:88vh;object-fit:contain;margin:auto}
-#zoomDialog .zclose{position:sticky;top:0;float:right;border:1px solid var(--line);background:#fff;padding:4px 12px;cursor:pointer;z-index:2}
-#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;
-  padding:10px 18px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ---------- PSD 源文件区：左叠放图 / 右文件列表 / 下下载 ---------- */
 .psd-section{border-top:1px solid var(--line);padding:30px 24px 40px;max-width:1160px;margin:0 auto}
-.psd-section .case-title{margin-bottom:18px}
+.case-title{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.case-title h3{font-size:19px;font-weight:700;margin:0}
+.case-title .no{font-family:"Courier New",ui-monospace,monospace;font-size:11px;color:var(--accent);letter-spacing:1px}
 .psd-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:center}
 .psd-stack{margin:0;border:1px solid var(--line);background:#fff;padding:14px;cursor:zoom-in}
 .psd-stack img{width:100%;height:auto;display:block}
@@ -146,83 +49,19 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:44px 24px 56px;d
 .psd-dl .sz{margin-left:auto;font-size:12px;color:var(--sub);white-space:nowrap}
 .psd-note{font-size:12px;color:var(--sub);line-height:1.9;margin-top:18px}
 @media(max-width:760px){.psd-grid{grid-template-columns:1fr;gap:18px}.psd-dl-list{grid-template-columns:1fr}}
+
+/* ---------- 放大图弹窗 ---------- */
+#zoomDialog{border:none;padding:14px;background:#fff;max-width:min(94vw,1100px);max-height:94vh}
+#zoomDialog::backdrop{background:rgba(20,18,14,.88)}
+#zoomDialog img{display:block;max-width:100%;max-height:88vh;object-fit:contain;margin:auto}
+#zoomDialog .zclose{position:sticky;top:0;float:right;border:1px solid var(--line);background:#fff;padding:4px 12px;cursor:pointer;z-index:2}
 </style>
 </head>
 <body>
 
-<header class="masthead"><div class="wrap">
-  <button class="menu-toggle" id="menu-toggle" aria-label="展开导航" aria-expanded="false"><span></span><span></span></button>
-  <a class="wordmark" href="#home">董加伟 / David</a>
-  <button class="share-btn" id="share" aria-label="复制作品集链接" title="复制作品集链接">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-6 6-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 2 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0" transform="translate(1 1)"/></svg>
-  </button>
-  <nav id="site-nav" hidden><a href="#home">首页 <span>01</span></a><a href="#works">精选作品 <span>02</span></a></nav>
-</div></header>
-
 <main>
-  <section class="hero" id="home">
-    <div class="hero-name" aria-hidden="true"><span class="solid">Da</span><span class="outline">vid</span></div>
-    <div class="hero-poster"><img src="assets/about-cover.webp" alt="关于我 · 董加伟的求职介绍"></div>
-    <div class="hero-side"><span>LEARN. BUILD. IMPROVE.</span></div>
-  </section>
-
-  <div class="section-head" id="works"><h2>我的作品</h2><span>SELECTED WORK / 01</span></div>
-
-  <!-- 案例 01 家居系列：全（白底/主题/主图/附图/SKU/详情） -->
-  <article class="case">
-    <div class="case-title"><span class="no">01</span><h3>沙发 · 家居系列</h3></div>
-    <div class="case-body">
-      <figure class="case-figure" data-zoom="assets/shafa-main-final.jpg"><img src="assets/shafa-main-final.jpg" alt="沙发主图"></figure>
-      <div class="case-info">
-        <span class="tag">HOME / SOFA</span>
-        <p>围绕家居商品，完成白底图、场景主图、多色附图与长图详情的一套电商视觉练习。</p>
-        <div class="type-list"><span>白底图</span><span>主图</span><span>附图</span><span>SKU</span><span>详情图</span></div>
-        <div class="psd-downloads">
-          <a class="psd-link" href="assets/psd/sofa-detail.psd" download><span class="psd-ico">PSD</span>沙发详情图.psd <small>10MB</small></a>
-          <a class="psd-link" href="assets/psd/sofa-chengpin.psd" download><span class="psd-ico">PSD</span>沙发成品.psd <small>28MB</small></a>
-        </div>
-        <button class="detail-btn" data-case="sofa">查看作品详情 <span>↗</span></button>
-      </div>
-    </div>
-  </article>
-
-  <!-- 案例 02 个护系列：不全（无白底以外的附图/SKU） -->
-  <article class="case">
-    <div class="case-title"><span class="no">02</span><h3>馥予私护慕斯 · 个护系列</h3></div>
-    <div class="case-body">
-      <figure class="case-figure" data-zoom="assets/fuyu-rose-main.jpg"><img src="assets/fuyu-rose-main.jpg" alt="馥予私护慕斯主图"></figure>
-      <div class="case-info">
-        <span class="tag">PERSONAL CARE / FUYU</span>
-        <p>个护商品的白底图与主图练习：突出产品主体，统一画面色调与卖点排版。</p>
-        <div class="type-list"><span>白底图</span><span>主图</span></div>
-        <div class="psd-downloads">
-          <a class="psd-link" href="assets/psd/meigui-zhutu.psd" download><span class="psd-ico">PSD</span>玫瑰主图.psd <small>3.4MB</small></a>
-        </div>
-        <button class="detail-btn" data-case="fuyu">查看作品详情 <span>↗</span></button>
-      </div>
-    </div>
-  </article>
-
-  <!-- 案例 03 促销海报：不全（只有产品图+海报） -->
-  <article class="case">
-    <div class="case-title"><span class="no">03</span><h3>双十二狗粮促销海报</h3></div>
-    <div class="case-body">
-      <figure class="case-figure" data-zoom="assets/poster.jpg"><img src="assets/poster.jpg" alt="双十二狗粮促销海报"></figure>
-      <div class="case-info">
-        <span class="tag">POSTER / PET FOOD</span>
-        <p>以宠物食品为对象，把商品信息整理成促销海报，练习卖点层级与活动氛围表达。</p>
-        <div class="type-list"><span>产品图</span><span>促销海报</span></div>
-        <div class="psd-downloads">
-          <a class="psd-link" href="assets/psd/shangpin-haibao.psd" download><span class="psd-ico">PSD</span>商品海报.psd <small>25MB</small></a>
-        </div>
-        <button class="detail-btn" data-case="poster">查看作品详情 <span>↗</span></button>
-      </div>
-    </div>
-  </article>
-
-  <!-- PSD 源文件：四份可编辑工程 -->
   <section class="psd-section" id="psd-files">
-    <div class="case-title"><span class="no">04</span><h3>PSD 源文件 · 四份可编辑工程</h3></div>
+    <div class="case-title"><span class="no">01</span><h3>PSD 源文件 · 四份可编辑工程</h3></div>
     <div class="psd-grid">
       <figure class="psd-stack" data-zoom="assets/psd2/stack.jpg"><img src="assets/psd2/stack.jpg" alt="四份 PSD 源文件叠放预览"></figure>
       <div class="psd-filelist">
@@ -242,76 +81,14 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:44px 24px 56px;d
   </section>
 </main>
 
-<footer><div class="signature">
-  <div class="sig-col">自彼则不见</div>
-  <div class="sig-col">自知则知之</div>
-  <div class="seal">自<br>知</div>
-</div></footer>
-
-<dialog id="detailDialog"><div class="dlg-head"><b>作品详情</b><button id="dlgClose">关闭 ×</button></div><div class="dlg-body" id="dlgBody"></div></dialog>
 <dialog id="zoomDialog"><button class="zclose" id="zClose">关闭 ×</button><img id="zoomImg" src="" alt="放大图"></dialog>
-<div id="toast" role="status"></div>
 
 <script>
-/* ---------- 三个案例的图组：白底→主题→主图→附图→SKU→详情（有才放） ---------- */
-const CASES={
-  sofa:{title:'沙发 · 家居系列',lead:'白底图 → 主图 → 附图 → SKU → 长图详情，家居系列的一套完整练习。',shots:[
-    {src:'assets/white-sofa.jpg',label:'白底背景',desc:'白底产品图，作为整套视觉的入口。'},
-    {src:'assets/shafa-main-final.jpg',label:'主题 / 主图',desc:'场景主图，把产品放进家居氛围里。'},
-    {src:'assets/attach1.jpg',label:'附图 1 · 尺寸标注',desc:'标注沙发的主要尺寸，说明规格。'},
-    {src:'assets/fujian-2.png',label:'附图 2 · 面料特写',desc:'面料细节特写，突出材质与质感。'},
-    {src:'assets/fujian-3.jpg',label:'附图 3 · 场景',desc:'摆放场景图，呈现真实使用氛围。'},
-    {src:'assets/sofa-black.jpg',label:'SKU · 黑色',desc:'黑色款，展示颜色选择。'},
-    {src:'assets/sofa-gray.jpg',label:'SKU · 灰色',desc:'灰色款，展示颜色选择。'},
-    {src:'assets/sofa-green.jpg',label:'SKU · 绿色',desc:'绿色款，展示颜色选择。'},
-    {src:'assets/sofa-brown.jpg',label:'SKU · 棕色',desc:'棕色款，展示颜色选择。'},
-    {src:'assets/sofa-detail.png',label:'详情图',desc:'长图详情，按顺序讲清卖点与参数。'}
-  ]},
-  fuyu:{title:'馥予私护慕斯 · 个护系列',lead:'白底图与主图两部分，聚焦产品主体与卖点排版。',shots:[
-    {src:'assets/white-fuyu.jpg',label:'白底背景',desc:'白底产品图，交代产品外形。'},
-    {src:'assets/fuyu-rose-main.jpg',label:'主题 / 主图',desc:'主图突出产品，统一画面色调。'}
-  ]},
-  poster:{title:'双十二狗粮促销海报',lead:'以促销海报为主，练习把商品信息转成活动海报。',shots:[
-    {src:'assets/poster.jpg',label:'促销海报',desc:'双十二活动海报成品，突出折扣与卖点。'},
-    {src:'assets/dogfood-orange.png',label:'产品图',desc:'狗粮产品素材图。'}
-  ]}
-};
-
-/* ---------- 交互 ---------- */
 const $=s=>document.querySelector(s);
-const nav=$('#site-nav'),mt=$('#menu-toggle');
-function toggleNav(open){nav.hidden=!open;mt.setAttribute('aria-expanded',String(open));}
-mt.addEventListener('click',()=>toggleNav(nav.hidden));
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>toggleNav(false)));
-
-$('#share').addEventListener('click',async()=>{
-  const url=location.href.split('#')[0];
-  try{await navigator.clipboard.writeText(url);toast('作品集链接已复制');}
-  catch{ if(navigator.share){try{await navigator.share({title:'董加伟 / David 的作品集',url});}catch{}} else {prompt('复制这个链接：',url);} }
-});
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2400);}
-
-/* 放大图 */
 const zd=$('#zoomDialog'),zi=$('#zoomImg');
 function openZoom(src){zi.src=src;zd.showModal();}
 $('#zClose').addEventListener('click',()=>zd.close());
 zd.addEventListener('click',e=>{if(e.target===zd)zd.close();});
-document.querySelectorAll('.case-figure').forEach(f=>f.addEventListener('click',()=>openZoom(f.dataset.zoom)));
-
-/* 详情弹窗 */
-const dd=$('#detailDialog'),db=$('#dlgBody');
-document.querySelectorAll('.detail-btn').forEach(b=>b.addEventListener('click',()=>{
-  const c=CASES[b.dataset.case];
-  let html='<h3>'+c.title+'</h3><p class="lead">'+c.lead+'</p>';
-  c.shots.forEach(s=>{
-    html+='<div class="shot"><img src="'+s.src+'" alt="'+s.label+'" loading="lazy" data-zoom="'+s.src+'">'
-        +'<div><div class="lbl">'+s.label+'</div><div class="desc">'+s.desc+'</div></div></div>';
-  });
-  db.innerHTML=html;
-  db.querySelectorAll('img[data-zoom]').forEach(img=>{img.style.cursor='zoom-in';img.addEventListener('click',()=>openZoom(img.dataset.zoom));});
-  dd.showModal();
-}));
-$('#dlgClose').addEventListener('click',()=>dd.close());
-dd.addEventListener('click',e=>{if(e.target===dd)dd.close();});
+document.querySelectorAll('.psd-stack').forEach(f=>f.addEventListener('click',()=>openZoom(f.dataset.zoom)));
 </script>
 </body></html>
